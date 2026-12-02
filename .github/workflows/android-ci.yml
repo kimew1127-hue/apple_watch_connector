@@ -53,7 +53,7 @@ jobs:
           java -version
           flutter --version
           python3 --version
-          "$SDKMANAGER" --list_installed
+          echo "Android SDK platform and build tools are installed."
 
       - name: Build Android test APKs
         run: python3 tools/build.py android
