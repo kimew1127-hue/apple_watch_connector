@@ -45,8 +45,8 @@ jobs:
             echo "sdkmanager was not found under $ANDROID_HOME/cmdline-tools"
             exit 1
           fi
-          "$SDKMANAGER" "platforms;android-36" "build-tools;36.1.0"
           yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.1.0"
 
       - name: Show toolchain versions
         run: |
