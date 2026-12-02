@@ -34,6 +34,12 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Set up Rust Android target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.98.1"
+          targets: aarch64-linux-android
+
       # GitHub-hosted Ubuntu runners already include Android SDK.
       # Avoid setup-android's legacy "tools" package installation.
       - name: Install required Android platform and build tools
