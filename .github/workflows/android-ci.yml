@@ -34,11 +34,12 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Install Android SDK components
-        uses: android-actions/setup-android@v3
-
+      # GitHub-hosted Ubuntu runners already include Android SDK.
+      # Avoid setup-android's legacy "tools" package installation.
       - name: Install required Android platform and build tools
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -n "$ANDROID_HOME"
           sdkmanager "platforms;android-36" "build-tools;36.1.0"
           yes | sdkmanager --licenses
 
